@@ -17,12 +17,24 @@ CFLAGS := -std=c99 -Werror -O3
 include cflax.mk
 CFLAGS += $(CFLAX)
 
-all: build
+ifdef PATTERN_DATABASE
+	CFLAGS += -DPATTERN_DATABASE
+endif
 
-build: $(BUILD)/test
+all: build
+	echo "$(CFLAGS)"
+
+build: $(BUILD)/bench $(BUILD)/test
+
+bench: $(BUILD)/bench
+	$<
 
 test: $(BUILD)/test
 	$<
+
+$(BUILD)/bench: $(OBJ_FILES) $(BUILD_EXE_OBJ)/bench.o
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) $^ -o $@
 
 $(BUILD)/test: $(OBJ_FILES) $(TEST_OBJ_FILES) $(BUILD_EXE_OBJ)/test.o
 	@mkdir -p $(dir $@)
@@ -42,3 +54,4 @@ $(BUILD_EXE_OBJ)/%.o: $(EXE_SRC)/%.c
 
 clean:
 	rm -rf $(BUILD)
+

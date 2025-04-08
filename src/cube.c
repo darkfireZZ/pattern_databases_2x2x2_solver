@@ -34,8 +34,10 @@ Cube F_CUBE;
 static uint16_t PERMUTATION_TABLE[NUM_PERMUTATIONS * NUM_MOVES];
 static uint16_t ORIENTATION_TABLE[NUM_ORIENTATIONS * NUM_MOVES];
 
+#ifdef PATTERN_DATABASE
 static char PERMUTATION_PATTERN_DATABASE[NUM_PERMUTATIONS];
 static char ORIENTATION_PATTERN_DATABASE[NUM_ORIENTATIONS];
+#endif /* PATTERN_DATABASE */
 
 static uint16_t FACTORIAL[8] = { 1, 1, 2, 6, 24, 120, 720, 5040 };
 
@@ -80,6 +82,8 @@ init_orientation_move_table(void)
         }
     }
 }
+
+#ifdef PATTERN_DATABASE
 
 // This value was found experimentally
 #define PERMUTATION_MAX_DEPTH 7
@@ -164,6 +168,8 @@ init_orientation_pattern_database(void)
 
 #undef ORIENTATION_MAX_DEPTH
 
+#endif /* PATTERN_DATABASE */
+
 void
 cube_init()
 {
@@ -176,8 +182,10 @@ cube_init()
 
     init_permutation_move_table();
     init_orientation_move_table();
+#ifdef PATTERN_DATABASE
     init_permutation_pattern_database();
     init_orientation_pattern_database();
+#endif /* PATTERN_DATABASE */
 }
 
 void
@@ -273,6 +281,7 @@ static uint8_t solution_buf[MAX_SOLUTION_LENGTH + 1];
 static int
 cube_solve_recursive(Cube cube, int depth, int max_depth)
 {
+#ifdef PATTERN_DATABASE
     char min_dist = MAX(
         PERMUTATION_PATTERN_DATABASE[cube.permutation],
         ORIENTATION_PATTERN_DATABASE[cube.orientation]
@@ -281,6 +290,7 @@ cube_solve_recursive(Cube cube, int depth, int max_depth)
     if (depth + min_dist > max_depth) {
         return 0;
     }
+#endif /* PATTERN_DATABASE */
 
     if (depth == max_depth) {
         if (cube_equals(cube, IDENTITY_CUBE)) {

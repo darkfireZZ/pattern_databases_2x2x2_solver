@@ -291,6 +291,23 @@ zajder_world_record(void)
 }
 
 static int
+single_move_and_apply_sequence(void)
+{
+    Cube move_cube, sequence_cube;
+    uint8_t sequence[2];
+    sequence[1] = SEQUENCE_END;
+    for (uint8_t move = 0; move < NUM_MOVES; move++) {
+        move_cube = cube_move(IDENTITY_CUBE, move);
+        sequence[0] = move;
+        sequence_cube = cube_apply_sequence(IDENTITY_CUBE, sequence);
+        if (!cube_equals(move_cube, sequence_cube)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static int
 cube_solve_identity(void)
 {
     Cube cube = IDENTITY_CUBE;
@@ -435,6 +452,7 @@ main(void)
     TEST(multiply_consistent_with_move_tables);
     TEST(move_and_inverse_move);
     TEST(zajder_world_record);
+    TEST(single_move_and_apply_sequence);
     TEST(cube_solve_identity);
     TEST(solve_single_moves);
     TEST(solve_all_orientations);
