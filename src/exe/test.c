@@ -234,7 +234,7 @@ static int
 zajder_world_record(void)
 {
     // At the time I wrote this test (2025-03-01), this was the world record
-    // for the 3x3x3 Rubik's Cube.
+    // for the 2x2x2 Rubik's Cube.
     int sequence[28] = {
         // scramble
         U1, U1, U1,
